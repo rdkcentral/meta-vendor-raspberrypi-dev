@@ -1,4 +1,4 @@
-S = "${RPI_UNPACKDIR}/git"
+S = "${UNPACKDIR}/${BPN}-${PV}"
 
 PROVIDES = "virtual/vendor-westeros-sink"
 

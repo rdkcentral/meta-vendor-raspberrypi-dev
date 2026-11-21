@@ -44,7 +44,7 @@ PV:pn-make-mod-scripts = "1.0"
 PR:pn-make-mod-scripts = "r0"
 PACKAGE_ARCH:pn-make-mod-scripts = "${VENDOR_LAYER_EXTENSION}"
 
-PV:pn-cairo = "1.16.0"
+PV:pn-cairo = "1.18.4"
 PR:pn-cairo = "r1"
 PACKAGE_ARCH:pn-cairo = "${VENDOR_LAYER_EXTENSION}"
 

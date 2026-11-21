@@ -1,0 +1,31 @@
+From 3f0f775edb2df5ea54c37863286ad565ccddb276 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] c11/threads: avoid glibc once_flag redeclarations
+
+glibc exposes the C11 once_flag API through stdlib.h. Avoid redefining those
+symbols in Mesa's bundled C11 threads compatibility header.
+
+Upstream-Status: Pending
+---
+ include/c11/threads_posix.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/include/c11/threads_posix.h b/include/c11/threads_posix.h
+index 45cb6075..071faf79 100644
+--- a/include/c11/threads_posix.h
++++ b/include/c11/threads_posix.h
+@@ -54,1 +54,3 @@
++#ifndef __once_flag_defined
+ #define ONCE_FLAG_INIT PTHREAD_ONCE_INIT
++#endif
+@@ -69,1 +71,3 @@
++#ifndef __once_flag_defined
+ typedef pthread_once_t  once_flag;
++#endif
+@@ -93,5 +97,7 @@
++#ifndef __once_flag_defined
+ static inline void
+ call_once(once_flag *flag, void (*func)(void))
+ {
+     pthread_once(flag, func);
+ }
++#endif

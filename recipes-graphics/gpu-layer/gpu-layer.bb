@@ -121,3 +121,5 @@ PRIVATE_LIBS:${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'vulkan', 'libvul
 
 # Skip dev-so QA check because we deliberately install unversioned .so symlinks
 INSANE_SKIP:${PN} += "dev-so"
+# Libraries under this directory form a bundled rootfs, not the host rootfs.
+INSANE_SKIP:${PN} += "libdir"
