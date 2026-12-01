@@ -224,8 +224,8 @@ PV:pn-deepsleepmgr-hal-raspberrypi4 = "1.1.1"
 PR:pn-deepsleepmgr-hal-raspberrypi4 = "r0"
 PACKAGE_ARCH:pn-deepsleepmgr-hal-raspberrypi4 = "${VENDOR_LAYER_EXTENSION}"
 
-SRCREV:pn-mfrlibs-hal-raspberrypi4 = "1.2.0"
-PV:pn-mfrlibs-hal-raspberrypi4 = "1.2.0"
+SRCREV:pn-mfrlibs-hal-raspberrypi4 = "1.3.0"
+PV:pn-mfrlibs-hal-raspberrypi4 = "1.3.0"
 PR:pn-mfrlibs-hal-raspberrypi4 = "r0"
 PACKAGE_ARCH:pn-mfrlibs-hal-raspberrypi4 = "${VENDOR_LAYER_EXTENSION}"
 
