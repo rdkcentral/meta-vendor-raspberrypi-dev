@@ -1,0 +1,16 @@
+Subject: [PATCH] dsFPD: initialize LED blink pattern before state lookup
+
+Initialize the local blink pattern so GCC can verify its fields are defined
+before the worker uses them when compiling with -Werror=maybe-uninitialized.
+
+Upstream-Status: Pending
+
+diff --git a/dsFPD.c b/dsFPD.c
+--- a/dsFPD.c
++++ b/dsFPD.c
+@@ -1052,3 +1052,3 @@
+-	while (true) {
+-		dsLedBlinkPattern_t pattern;
++	while (true) {
++		dsLedBlinkPattern_t pattern = {0};
+ 		dsFPDLedState_t state;

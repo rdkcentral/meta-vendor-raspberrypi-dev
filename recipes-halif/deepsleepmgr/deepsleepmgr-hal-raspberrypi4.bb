@@ -3,15 +3,13 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b1e01b26bacfc2232046c90a330332b3"
 
 PROVIDES = "virtual/deepsleep-hal virtual/vendor-deepsleep-hal"
-RPROVIDES:${PN} += " virtual/vendor-deepsleepmgr-hal "
-
 SRC_URI = "${CMF_GITHUB_ROOT}/rdkvhal-deepsleep-manager-raspberrypi4;${CMF_GIT_SRC_URI_SUFFIX}"
 
-S = "${WORKDIR}/git"
+S = "${UNPACKDIR}/${BPN}-${PV}"
 
 DEPENDS = "iarmbus-headers deepsleep-manager-headers"
 
-inherit autotools coverity
+inherit autotools pkgconfig coverity
 
 CFLAGS += " \
     -I${STAGING_DIR_TARGET}${includedir}/rdk/halif/deepsleep-manager/ \
