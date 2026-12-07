@@ -150,11 +150,11 @@ PREFERRED_VERSION_gstreamer1.0-rtsp-server ?= "${GST_VERSION}"
 
 # Westeros components
 
-WESTEROS_VERSION = "2.1.4"
+WESTEROS_VERSION = "2.1.5"
 WESTEROS_REVISION = "r0"
 
-# Tip of westeros master as of Jun 30, 2026
-WESTEROS_SRCREV = "2.1.4"
+# Tip of westeros master
+WESTEROS_SRCREV = "2.1.5"
 
 PV:pn-westeros-simplebuffer = "${WESTEROS_VERSION}"
 PR:pn-westeros-simplebuffer = "${WESTEROS_REVISION}"
@@ -181,10 +181,10 @@ PR:pn-essos = "${WESTEROS_REVISION}"
 PACKAGE_ARCH:pn-essos = "${VENDOR_LAYER_EXTENSION}"
 SRCREV_essos:pn-essos = "2.1.2"
 
-PV:pn-westeros-sink = "2.1.4"
+PV:pn-westeros-sink = "2.1.5"
 PR:pn-westeros-sink = "r0"
 PACKAGE_ARCH:pn-westeros-sink = "${VENDOR_LAYER_EXTENSION}"
-SRCREV:pn-westeros-sink = "2.1.4"
+SRCREV:pn-westeros-sink = "2.1.5"
 
 PV:pn-essosrmgr = "1.99"
 PR:pn-essosrmgr = "r0"
