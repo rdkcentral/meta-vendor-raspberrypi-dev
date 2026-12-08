@@ -1,0 +1,111 @@
+From: Yocto Wrynose migration
+Subject: [PATCH] compat: use POSIX signal handler signatures
+
+Use the POSIX signal-handler type consistently. The old-style no-argument
+function pointers are incompatible with sigaction's handler type.
+
+Upstream-Status: Pending
+
+---
+diff --git a/src/compat/compat.c b/src/compat/compat.c
+--- a/src/compat/compat.c
++++ b/src/compat/compat.c
+@@ -487,6 +487,6 @@
+ #ifndef NO_CATCHSIGNAL
+ #if (!defined(WIN32) || defined (__CYGWIN__)) && defined(HAVE_SIGNAL_H)
+-void (*catchsignal(int signum, void(*handler)()))()
++void (*catchsignal(int signum, void (*handler)(int)))(int)
+ {
+ 	struct sigaction new_sa;
+ 	struct sigaction old_sa;
+@@ -494,13 +494,13 @@
+ #ifdef DONT_CATCH_SIGNALS
+ 	fprintf (stderr, "Not catching any signals.\n");
+-	return ((void (*)()) -1);
++	return SIG_ERR;
+ #endif
+ 
+ 	new_sa.sa_handler = handler;
+ 	sigemptyset(&new_sa.sa_mask);
+ 	new_sa.sa_flags = 0;
+ 	if(sigaction(signum, &new_sa, &old_sa) == -1)
+-		return ((void (*)()) -1);
++		return SIG_ERR;
+ 	return (old_sa.sa_handler);
+ }
+ #endif
+diff --git a/src/compat/compat.h b/src/compat/compat.h
+--- a/src/compat/compat.h
++++ b/src/compat/compat.h
+@@ -295,5 +295,5 @@
+ 
+ #if (!defined(WIN32) || defined (__CYGWIN__)) && defined(HAVE_SIGNAL_H)
+-void (*catchsignal(int signum, void(*handler)()))();
++void (*catchsignal(int signum, void (*handler)(int)))(int);
+ #endif
+ 
+diff --git a/src/libout123/buffer.c b/src/libout123/buffer.c
+--- a/src/libout123/buffer.c
++++ b/src/libout123/buffer.c
+@@ -63,6 +63,7 @@
+ static int intflag = FALSE;
+ 
+-static void catch_interrupt (void)
++static void catch_interrupt (int signum)
+ {
++	(void)signum;
+ 	intflag = TRUE;
+ }
+@@ -72,7 +73,8 @@
+ static int buffer_loop(out123_handle *ao);
+ 
+-static void catch_child(void)
++static void catch_child(int signum)
+ {
++	(void)signum;
+ 	/* Disabled for now. We do not really need that.
+ 	   Rather get return status in a controlled way in buffer_exit(). */
+ 	/* while (waitpid(-1, NULL, WNOHANG) > 0); */
+diff --git a/src/mpg123.c b/src/mpg123.c
+--- a/src/mpg123.c
++++ b/src/mpg123.c
+@@ -180,6 +180,7 @@
+ 
+ #if !defined(WIN32) && !defined(GENERIC)
+-static void catch_interrupt(void)
++static void catch_interrupt(int signum)
+ {
++	(void)signum;
+ 	intflag = TRUE;
+ }
+@@ -197,11 +198,13 @@
+ 	handle_fatal();
+ }
+-static void catch_fatal_term(void)
++static void catch_fatal_term(int signum)
+ {
++	(void)signum;
+ 	handle_fatal_msg("\nmpg123: death by SIGTERM\n");
+ }
+-static void catch_fatal_pipe(void)
++static void catch_fatal_pipe(int signum)
+ {
++	(void)signum;
+ 	/* If the SIGPIPE is because of piped stderr, trying to write
+ 	   in the signal handler hangs the program. */
+ 	handle_fatal();
+diff --git a/src/out123.c b/src/out123.c
+--- a/src/out123.c
++++ b/src/out123.c
+@@ -1272,7 +1272,8 @@
+ 
+ #if !defined(WIN32) && !defined(GENERIC)
+-static void catch_interrupt(void)
++static void catch_interrupt(int signum)
+ {
++	(void)signum;
+         intflag = TRUE;
+ }
+ #endif
+-- 
+2.39.2

@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=b1e01b26bacfc2232046c90a330332b3"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/rdkvhal-sysint-raspberrypi4;${CMF_GIT_SRC_URI_SUFFIX}"
 
-S = "${WORKDIR}/git"
+S = "${UNPACKDIR}/${BPN}-${PV}"
 
 inherit systemd
 
@@ -78,7 +78,7 @@ do_install() {
         install -D -m 0644 ${S}/etc/rdk-bt-rcu-config.json ${D}${sysconfdir}/vendor/input/ctrlm_config.json
 
         # Device-specific reset script for Factory/Warehouse reset
-        install -D -m 0755 ${S}/scripts/device-specific-reset.sh ${D}/lib/rdk/device-specific-reset.sh
+        install -D -m 0755 ${S}/scripts/device-specific-reset.sh ${D}${libdir}/rdk/device-specific-reset.sh
 
         # RDKMVE-2589: Move RCU keymap configuration to vendor layer
         if [ -z "${WINDOWMANAGER_RCU_KEYMAP_FILE}" ]; then
@@ -93,7 +93,7 @@ do_install() {
 
 FILES:${PN} += "${systemd_unitdir}/system/*"
 FILES:${PN} += "${sysconfdir}/*"
-FILES:${PN} += "/lib/rdk/device-specific-reset.sh"
+FILES:${PN} += "${libdir}/rdk/device-specific-reset.sh"
 
 # RDKVREFPLT-4428: temporary fix
 SYSTEMD_SERVICE:${PN} += "oem-first-boot.service"
