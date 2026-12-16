@@ -181,10 +181,10 @@ PR:pn-essos = "${WESTEROS_REVISION}"
 PACKAGE_ARCH:pn-essos = "${VENDOR_LAYER_EXTENSION}"
 SRCREV_essos:pn-essos = "2.1.2"
 
-PV:pn-westeros-sink = "2.1.4"
+PV:pn-westeros-sink = "2.1.5"
 PR:pn-westeros-sink = "r0"
 PACKAGE_ARCH:pn-westeros-sink = "${VENDOR_LAYER_EXTENSION}"
-SRCREV:pn-westeros-sink = "2.1.4"
+SRCREV:pn-westeros-sink = "2.1.5"
 
 PV:pn-essosrmgr = "1.99"
 PR:pn-essosrmgr = "r0"
