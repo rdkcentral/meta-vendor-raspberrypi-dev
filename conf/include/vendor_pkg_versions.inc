@@ -150,11 +150,11 @@ PREFERRED_VERSION_gstreamer1.0-rtsp-server ?= "${GST_VERSION}"
 
 # Westeros components
 
-WESTEROS_VERSION = "2.1.5"
+WESTEROS_VERSION = "2.1.5.1"
 WESTEROS_REVISION = "r0"
 
 # Tip of westeros master
-WESTEROS_SRCREV = "2.1.5"
+WESTEROS_SRCREV = "2.1.5.1"
 
 PV:pn-westeros-simplebuffer = "${WESTEROS_VERSION}"
 PR:pn-westeros-simplebuffer = "${WESTEROS_REVISION}"

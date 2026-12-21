@@ -4,7 +4,7 @@ PV = "1.0+gitr${SRCPV}"
 
 #For Westeros recipe
 WESTEROS_URI ?= "git://github.com/rdkcentral/westeros;protocol=https;nobranch=1;name=westeros"
-SRCREV_westeros = "2.1.5"
+SRCREV_westeros = "2.1.5.1"
 
 #For westeros-sink
 WESTEROS_SINK_URI ?= "git://github.com/rdkcentral/westeros-sink;protocol=https;nobranch=1;name=westeros-sink"
