@@ -76,6 +76,9 @@ do_install() {
         # Update the properties to match with the build configuration.
         update_device_properties
 
+        # Provide the rialto-soc.json
+        install -m 0644 ${S}/etc/rialto-soc.json ${D}${sysconfdir}
+        
         # Default RCU ctrlm_config.json configuration file.
         install -d ${D}${sysconfdir}/vendor/input
         install -D -m 0644 ${S}/etc/rdk-bt-rcu-config.json ${D}${sysconfdir}/vendor/input/ctrlm_config.json
