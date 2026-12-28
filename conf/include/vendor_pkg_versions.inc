@@ -150,11 +150,11 @@ PREFERRED_VERSION_gstreamer1.0-rtsp-server ?= "${GST_VERSION}"
 
 # Westeros components
 
-WESTEROS_VERSION = "2.1.4"
+WESTEROS_VERSION = "2.1.5.1"
 WESTEROS_REVISION = "r0"
 
-# Tip of westeros master as of Jun 30, 2026
-WESTEROS_SRCREV = "2.1.4"
+# Tip of westeros master
+WESTEROS_SRCREV = "2.1.5.1"
 
 PV:pn-westeros-simplebuffer = "${WESTEROS_VERSION}"
 PR:pn-westeros-simplebuffer = "${WESTEROS_REVISION}"
@@ -181,10 +181,10 @@ PR:pn-essos = "${WESTEROS_REVISION}"
 PACKAGE_ARCH:pn-essos = "${VENDOR_LAYER_EXTENSION}"
 SRCREV_essos:pn-essos = "2.1.2"
 
-PV:pn-westeros-sink = "2.1.4"
+PV:pn-westeros-sink = "2.1.5"
 PR:pn-westeros-sink = "r0"
 PACKAGE_ARCH:pn-westeros-sink = "${VENDOR_LAYER_EXTENSION}"
-SRCREV:pn-westeros-sink = "2.1.4"
+SRCREV:pn-westeros-sink = "2.1.5"
 
 PV:pn-essosrmgr = "1.99"
 PR:pn-essosrmgr = "r0"
@@ -224,13 +224,13 @@ PV:pn-deepsleepmgr-hal-raspberrypi4 = "1.1.1"
 PR:pn-deepsleepmgr-hal-raspberrypi4 = "r0"
 PACKAGE_ARCH:pn-deepsleepmgr-hal-raspberrypi4 = "${VENDOR_LAYER_EXTENSION}"
 
-SRCREV:pn-mfrlibs-hal-raspberrypi4 = "1.2.0"
-PV:pn-mfrlibs-hal-raspberrypi4 = "1.2.0"
+SRCREV:pn-mfrlibs-hal-raspberrypi4 = "1.3.0"
+PV:pn-mfrlibs-hal-raspberrypi4 = "1.3.0"
 PR:pn-mfrlibs-hal-raspberrypi4 = "r0"
 PACKAGE_ARCH:pn-mfrlibs-hal-raspberrypi4 = "${VENDOR_LAYER_EXTENSION}"
 
-SRCREV:pn-sysint-soc = "1.1.23"
-PV:pn-sysint-soc = "1.1.23"
+SRCREV:pn-sysint-soc = "1.1.26"
+PV:pn-sysint-soc = "1.1.26"
 PR:pn-sysint-soc = "r0"
 PACKAGE_ARCH:pn-sysint-soc = "${VENDOR_LAYER_EXTENSION}"
 
